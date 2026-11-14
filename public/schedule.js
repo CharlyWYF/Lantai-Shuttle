@@ -34,7 +34,7 @@ export function automaticMode(day,date='') {
     if(['0104','0214','0228','0509','0920','1010'].includes(key))return 'work';
     if([['0101','0103'],['0215','0223'],['0404','0406'],['0501','0505'],['0619','0621'],['0925','0927'],['1001','1007']].some(([a,b])=>key>=a&&key<=b))return 'holiday';
   }
-  return day===0?'holiday':'work';
+  return day===0||day===6?'holiday':'work';
 }
 // Jizhong line times are departures at each route's origin station.
 export function tripsFor(mode,direction) {
