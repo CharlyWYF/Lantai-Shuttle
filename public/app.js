@@ -27,7 +27,7 @@ function render() {
   const cycle=upcomingCycle(mode,station,now.minutes),morning=morningCycle(mode,station);
   const origin=stationNames[station],destination=station===0?'北门':'兰台';
   const noTimetable=station===2&&mode==='holiday';
-  $('#mode-note').textContent=preference==='auto'?`自动使用${mode==='work'?'工作日':'节假日'}表 · '周一至周六为工作日、周日为节假日，其他安排需手动切换'，学校安排可手动调整。`:`已选择${mode==='work'?'工作日':'节假日'}表 · 本设备将记住你的选择。`;
+  $('#mode-note').textContent=preference==='auto'?`自动使用${mode==='work'?'工作日':'节假日'}表 · now.date.startsWith('2026.')?'含 2026 法定假日与调休，普通周六按工作日':'周一至周六按工作日、周日按节假日，法定假日需手动切换'，学校安排可手动调整。`:`已选择${mode==='work'?'工作日':'节假日'}表 · 本设备将记住你的选择。`;
   document.querySelectorAll('[data-station]').forEach(button=>{
     const selected=Number(button.dataset.station)===station;
     button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected));
