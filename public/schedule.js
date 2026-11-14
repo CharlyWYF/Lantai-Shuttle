@@ -26,15 +26,10 @@ export function chinaNow(date = new Date()) {
   const d = new Date(date.getTime()+8*3600000);
   return {minutes:d.getUTCHours()*60+d.getUTCMinutes()+d.getUTCSeconds()/60, hour:d.getUTCHours(),min:d.getUTCMinutes(),sec:d.getUTCSeconds(),day:d.getUTCDay(), date:`${d.getUTCFullYear()}.${String(d.getUTCMonth()+1).padStart(2,'0')}.${String(d.getUTCDate()).padStart(2,'0')}`};
 }
-// 2026 State Council calendar; school-specific arrangements can be selected manually.
-export const calendarSource = 'https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202511/t20251104_4258838.html';
+// Sunday uses the holiday timetable; Monday through Saturday use the workday timetable.
+// School-specific arrangements can still be selected manually.
 export function automaticMode(day,date='') {
-  if(date.startsWith('2026.')){
-    const key=date.slice(5).replace('.','');
-    if(['0104','0214','0228','0509','0920','1010'].includes(key))return 'work';
-    if([['0101','0103'],['0215','0223'],['0404','0406'],['0501','0505'],['0619','0621'],['0925','0927'],['1001','1007']].some(([a,b])=>key>=a&&key<=b))return 'holiday';
-  }
-  return day===0||day===6?'holiday':'work';
+  return day===0?'holiday':'work';
 }
 // Jizhong line times are departures at each route's origin station.
 export function tripsFor(mode,direction) {
