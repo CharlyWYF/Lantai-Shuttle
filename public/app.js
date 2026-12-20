@@ -40,7 +40,7 @@ function render() {
   $('#departure-origin').textContent=`${origin}发车`;
   $('#following-direction').textContent=`${origin}发车`;
   $('#next-label').textContent=cycle?'早间段':noTimetable?'原表未列班次':next?(next.trips.length>1?`下一班 · ${next.trips.length} 条线路`:'下一班'):'今日班次已结束';
-  $('#countdown-label').textContent=cycle?'循环时段':'距发车还有';
+  $('#countdown-label').textContent=cycle?'循环时段':'还有';
   $('#next-time').classList.toggle('cycle-service',Boolean(cycle));
   $('#next-time').textContent=cycle?'循环发车':next?next.time.padStart(5,'0'):'—';
   $('#trip-routes').innerHTML=cycle?`<span class="trip-route">${cycle.route}</span>`:noTimetable?'':next?routesHtml(next.trips):`<span class="trip-route">${origin} → ${destination}</span>`;
@@ -48,8 +48,8 @@ function render() {
   $('#countdown').classList.toggle('text-status',!cycle&&(left===null||left===0));
   $('#countdown').classList.toggle('cycle-range',Boolean(cycle));
   $('#countdown').innerHTML=cycle?`${cycle.start.padStart(5,'0')}–${cycle.end.padStart(5,'0')}`:left===null?(noTimetable?'未列出':'休息中'):left===0?'即将发车':left>=60?`${Math.floor(left/60)}<small>小时</small> ${left%60}<small>分</small>`:`${left}<small>分钟</small>`;
-  $('#status').textContent=cycle?(cycle.active?`请在${origin}候车。`:`${cycle.start.padStart(5,'0')} 开始循环发车。`):noTimetable?'节假日表未提供纪忠楼发车时间。':next?(left===0?`已到表定时间，请在${origin}留意车辆。`:`请在${origin}候车，前往${destination}。`):'明日首班请根据当日时刻表查看。';
-  $('#following-title').textContent=cycle?'循环时段后':'再往后几班';
+  $('#status').textContent=cycle?(cycle.active?`请在${origin}候车。`:`${cycle.start.padStart(5,'0')} 开始循环发车。`):noTimetable?'节假日表未提供纪忠楼发车时间。':next?(left===0?`已到表定时间，请在${origin}留意车辆。`:``):'明日首班请根据当日时刻表查看。';
+  $('#following-title').textContent=cycle?'循环时段后':'后续班次';
   $('#upcoming').innerHTML=future.slice(cycle?0:1,cycle?3:4).map(departure=>`<div class="bus-card"><div class="bus-card-time"><strong>${departure.time.padStart(5,'0')}</strong><span>${Math.max(0,minute(departure.time)-Math.floor(now.minutes))} 分钟后</span></div><div class="bus-card-routes">${routesHtml(departure.trips)}</div></div>`).join('')||(noTimetable?'<p class="empty">节假日表未列纪忠楼班次，可查看原始时刻表或切换工作日。</p>':'<p class="empty">今天没有更多明确列出的班次。</p>');
   $('#morning-summary').hidden=!morning;
   $('#morning-summary').innerHTML=morning?`<strong>循环发车</strong><span>${morning.start.padStart(5,'0')}–${morning.end.padStart(5,'0')}</span>`:'';

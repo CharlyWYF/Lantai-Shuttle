@@ -23,9 +23,9 @@ function mount(button) {
       return {
         left: -1, top: -1, width, height, unit: height / 120,
         cx: width / 2, cy: height / 2, hx: width / 2, hy: height / 2,
-        radius: parseFloat(getComputedStyle(button).borderRadius), bodyX: 0,
-        bevel: 14, shadow: 0, shadowSoftness: 20, shadowOffset: 0,
-        strength: 1, color: active ? [0.72, 0.12, 0.08] : [0.94, 0.98, 1],
+        radius: height / 2, bodyX: 0,
+        bevel: 22, shadow: 0, shadowSoftness: 20, shadowOffset: 0,
+        strength: 1, color: active ? [0.98, 0.99, 1] : [0.94, 0.98, 1],
         surface: [0.86, 0.92, 0.98], edgeClear: 0.2, cursorLight: true,
         screenX: rect.left + rect.width / 2, screenY: rect.top + rect.height / 2
       };
