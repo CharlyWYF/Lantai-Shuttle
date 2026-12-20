@@ -2,26 +2,27 @@
 
 兰台研究生公寓（南师附中）与学校北门转盘之间的接驳车时刻网页。
 
-采用简洁的瑞士风格，手机打开即可查看下一班发车时间、候车倒计时与后续三班。
+界面使用 [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass/tree/eb79ea775ff7f099145a2731c4468dc756337fbf) 的 React 组件。源码位于 `src/liquid-glass/`，MIT 许可见 `public/vendor/liquid-glass-LICENSE.txt`。
 
-<img width="440" height="956" alt="PixPin_2026-10-12_21-44-43" src="https://github.com/user-attachments/assets/3ab028c1-1a0d-41b1-b7d1-d1ef46639176" />
+## 本地运行
 
+使用 Node.js 22.12+ 或 24，运行 `npm ci` 和 `npm run dev`。用 `npm test` 测试，用 `npm run build` 生成静态目录 `dist/`，Vercel 使用同一构建配置。
 
 ## 功能
 
-- 首页大按钮选择出发站：兰台、北门、纪忠楼。各站显示本站下一班，发车时间旁再次标明出发地，记住选择。
+- 首页三个玻璃按钮选择出发站：兰台、北门、纪忠楼。各站显示本站下一班，发车时间旁再次标明出发地，记住选择。
 - 页面加载时自动定位并选择最近的站点，首次使用需浏览器授权；拒绝授权、定位失败、精度不足、站点距离接近或距离超过 5 公里时保留上次选择。手动选站优先，不会被迟到的定位结果覆盖。坐标不上传、不保存。
 - 工作日 / 节假日切换；自动模式包含 2026 年法定节假日与调休。
 - 北京时间自动更新，展开查看全天时刻表与原始图片。
 - 兰台出发、经北门前往纪忠楼的班次合并进下一班和后续班次，逐班标注完整路线；同一时间保留不同线路。
 - 纪忠楼出发显示工作日回程班次、完整路线与发车倒计时；节假日原表未列班次，不推算时间。
-- 纯 HTML、CSS、JavaScript，无需安装依赖、构建或后端。
+- 纯前端运行，无需后端。
 
 
 ## 更新时刻表
 
-班次数据位于 `public/schedule.js`，界面逻辑位于 `public/app.js`。
-站点坐标位于 `public/location.js`，由实际候车点的高德 GCJ-02 坐标转换为 WGS84 后，与浏览器定位计算直线距离。无需地图 API 密钥。定位需要 HTTPS（本地 localhost 也可）及浏览器授权；设备或浏览器无法获取位置时可手动选站。
+班次数据位于 `src/schedule.js`，界面逻辑位于 `src/main.jsx`。
+站点坐标位于 `src/location.js`，由实际候车点的高德 GCJ-02 坐标转换为 WGS84 后，与浏览器定位计算直线距离。无需地图 API 密钥。定位需要 HTTPS（本地 localhost 也可）及浏览器授权；设备或浏览器无法获取位置时可手动选站。
 原始时刻表在 `public/timetable.jpg`。
 
 自动日历的 2026 年数据依据 [国务院办公厅关于2026年部分节假日安排的通知](https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202511/t20251104_4258838.html)。其他年份暂按星期判断，法定假日、调休与学校特殊安排请手动切换。

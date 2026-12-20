@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {departuresFor,upcoming,tripsFor,minute,automaticMode,chinaNow,upcomingCycle} from '../public/schedule.js';
+import {departuresFor,upcoming,tripsFor,minute,automaticMode,chinaNow,upcomingCycle} from '../src/schedule.js';
 
 test('纪忠楼去程 participates in the next departure with its full route',()=>{
   const next=upcoming('work',0,605)[0];

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {distanceBetween,nearestStation,locateStation,stationLocations,amapStationLocations,wgs84ToGcj02,gcj02ToWgs84} from '../public/location.js';
+import {distanceBetween,nearestStation,locateStation,stationLocations,amapStationLocations,wgs84ToGcj02,gcj02ToWgs84} from '../src/location.js';
 
 // Synthetic points for matching tests; these are not the shuttle stop coordinates.
 const stops=[{latitude:31.9,longitude:118.81},{latitude:31.89,longitude:118.82},{latitude:31.88,longitude:118.81}];

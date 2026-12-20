@@ -8,3 +8,4 @@ sites/
 时刻表.jpg
 *.tar.gz
 *.zip
+dist/

@@ -1,0 +1,8 @@
+{
+  "name":"lantai-shuttle",
+  "private":true,
+  "type":"module",
+  "scripts":{"build":"vite build","dev":"vite","test":"node --test tests/*.mjs"},
+  "dependencies":{"react":"19.2.8","react-dom":"19.2.8","@ui-sdk/core":"0.1.0-beta.13","@ui-sdk/react":"0.1.0-beta.13"},
+  "devDependencies":{"@tailwindcss/vite":"4.3.3","tailwindcss":"4.3.3","vite":"8.2.1","jsdom":"^27.0.0"}
+}
