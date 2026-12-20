@@ -10,7 +10,9 @@ h1{font-size:23px;font-weight:650;gap:10px;letter-spacing:-.04em}
 .meta time{display:block;font-size:21px;color:#f5f5f7;font-weight:550}
 h2{font-weight:600;font-size:15px}
 #station-heading{margin:0 4px 12px}
-.stations,.departures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.stations,.departures{display:grid;gap:16px}
+.stations{grid-template-columns:repeat(3,minmax(0,1fr))}
+.departures{grid-template-columns:repeat(4,minmax(0,1fr))}
 .station{width:100%;height:104px;padding:0;font-size:34px;letter-spacing:-.03em}
 .station[aria-pressed=true]{background-color:var(--brand);color:white}
 .station[aria-pressed=true]::after{content:"✓";position:absolute;top:10px;right:14px;font-size:15px}
@@ -21,7 +23,7 @@ h2{font-weight:600;font-size:15px}
 .switcher [aria-checked=false]{color:#d0d0d6}
 .dashboard{display:grid;gap:16px;margin-bottom:16px}
 .departure{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px 24px;padding:24px 32px}
-.digits{font-size:clamp(66px,9vw,90px);line-height:1;letter-spacing:-.06em;font-weight:550;margin-top:6px}
+.digits{font-size:clamp(66px,9vw,90px);line-height:1;letter-spacing:-.025em;font-weight:550;margin-top:6px}
 .message{font-size:clamp(22px,4vw,38px);font-weight:600;margin-top:8px}
 .count{grid-column:3;grid-row:1;text-align:right;font-size:14px}
 .count strong{display:block;color:var(--accent);font-size:clamp(22px,3.4vw,36px);letter-spacing:-.03em;white-space:nowrap}
@@ -43,10 +45,10 @@ h2{font-weight:600;font-size:15px}
  .following svg{transition:transform .25s}
 }
 .row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px;font-size:13px}
-.row:not(:nth-child(3n+1)){border-left:1px solid #ffffff21;padding-left:18px}
-.row strong{font-size:26px;letter-spacing:-.035em;font-weight:550}
+.row:not(:nth-child(4n+1)){border-left:1px solid #ffffff21;padding-left:18px}
+.row strong{font-size:26px;letter-spacing:-.01em;font-weight:550}
 .row>div{grid-column:1/-1}
-.row>span{grid-area:1/2;font-size:12px;color:var(--secondary)}
+.row>span{grid-area:1/2;font-size:13px;color:var(--accent);font-weight:550}
 [data-glass-accordion-item] button[aria-expanded]{padding-block:17px;font-size:15px;text-decoration:none}
 .times{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:5px;color:#fafafa}
 .times>span{text-align:center;padding:8px 0;position:relative}
@@ -57,7 +59,6 @@ h2{font-weight:600;font-size:15px}
 .notes{font-size:14px;line-height:1.85;color:#dedee3}
 .notes h3,.special-times{margin-block:12px;font-weight:600}
 .notes a{margin-block:10px}
-footer{font-size:12px;text-align:center;margin-top:24px}
 @media(max-width:760px){
  main{padding-top:18px;width:calc(100% - 30px)}
  header{margin-bottom:18px}
@@ -97,8 +98,17 @@ footer{font-size:12px;text-align:center;margin-top:24px}
 .logo{width:40px;height:40px;padding:0;background-color:var(--brand)}
 .logo svg{width:34px;height:34px}
 .station[aria-pressed=false]{--glass-tint:#323235}
-footer{color:var(--secondary)}
 .station-wave{
  position:fixed;z-index:1000;pointer-events:none;
  background:radial-gradient(closest-side,transparent 58%,#87132226 73%,#e3332477 88%,#ff8266aa 94%,#ffe4d6bc 96%,transparent 100%);
+}
+
+.clock-time{white-space:nowrap}
+.clock-time>span{margin-inline:.075em}
+.special-times{display:flex;flex-wrap:wrap;gap:4px 14px}
+.count .minutes{font-size:clamp(30px,5vw,48px);letter-spacing:normal}
+.minutes small{font-size:.48em;color:inherit;font-weight:500}
+@media(max-width:380px){
+ .count .range{font-size:16px}
+ .departure{padding-inline:15px}
 }

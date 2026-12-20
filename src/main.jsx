@@ -8,6 +8,7 @@ import {stationNames,minute,chinaNow,automaticMode,departuresFor,upcoming,mornin
 import {useJourney} from './useJourney'
 import {Notes} from './Notes'
 import {stationSweep} from './stationSweep'
+import {ClockTime} from './ClockTime'
 import './style.css'
 
 const optics={
@@ -16,12 +17,8 @@ const optics={
 }
 const stations=stationNames.map((label,i)=>({label,value:String(i)}))
 const modes=[{value:'auto',label:'自动'},{value:'work',label:'工作日'},{value:'holiday',label:'节假日'}]
-const time=t=>t.padStart(5,'0')
-const range=c=>time(c.start)+' – '+time(c.end)
-function wait(n){
-  if(!n) return '即将发车'
-  return (n>=60?Math.floor(n/60)+' 小时 ':'')+(n%60?n%60+' 分钟':'')
-}
+const time=t=><ClockTime value={t.padStart(5,'0')}/>
+const range=c=><>{time(c.start)} – {time(c.end)}</>
 
 function Routes({trips}){
   return trips.map(({route,kind},i)=><div key={i} className={kind==='jizhong'?'special':''}>{route}</div>)
@@ -54,7 +51,9 @@ function Details({departures,morning,next,minutes,station}){
 
 function Following({later,cycle,remaining}){
   const [open,setOpen]=useState(false)
-  const expandable=later.length>3
+  const previewCount=4
+  const extra=later.length-previewCount
+  const expandable=extra>0
   const expanded=expandable&&open
   const title=cycle?'循环时段后':'后续班次'
   function toggle(event){
@@ -66,7 +65,7 @@ function Following({later,cycle,remaining}){
   }
   const interaction=expandable?{
     role:'button',tabIndex:0,'aria-expanded':expanded,
-    'aria-label':title+(expanded?'，收起':'，展开其余 '+(later.length-3)+' 班'),
+    'aria-label':title+(expanded?'，收起':'，展开其余 '+extra+' 班'),
     onClick:toggle,
     onKeyDown:event=>{
       if(event.key==='Enter'||event.key===' '){
@@ -78,17 +77,17 @@ function Following({later,cycle,remaining}){
   const row=d=><div key={d.time} className="row">
     <strong>{time(d.time)}</strong>
     <div><Routes trips={d.trips}/></div>
-    <span>{wait(remaining(d))}后</span>
+    <span>{remaining(d)} min</span>
   </div>
   return <GlassCard optics={optics} tint={.57} blur={10} className="following rounded-[26px]" {...interaction}>
     <h2>{title}
-      {expandable&&<small aria-hidden="true">{expanded?'收起':'还有 '+(later.length-3)+' 班'}
+      {expandable&&<small aria-hidden="true">{expanded?'收起':'还有 '+extra+' 班'}
         <svg width="14" height="14" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg>
       </small>}
     </h2>
-    <div className="departures">{later.slice(0,3).map(row)}</div>
+    <div className="departures">{later.slice(0,previewCount).map(row)}</div>
     {expandable&&<div className="more" aria-hidden={!expanded}>
-      <div><div className="departures">{later.slice(3).map(row)}</div></div>
+      <div><div className="departures">{later.slice(previewCount).map(row)}</div></div>
     </div>}
     {!later.length&&<p>今天没有更多班次。</p>}
   </GlassCard>
@@ -119,17 +118,17 @@ function App(){
       <header>
         <h1>
           <GlassButton asChild material="tinted" className="logo rounded-full">
-            <a href="./" aria-label="兰台下一班首页">
+            <a href="./" aria-label="兰台 · 下一班首页">
               <svg aria-hidden="true" viewBox="0 0 64 64" fill="none">
                 <path d="M18 46 46 18M19 18h27v27" stroke="white" strokeWidth="6"/>
               </svg>
             </a>
           </GlassButton>
-          兰台下一班
+          兰台 · 下一班
         </h1>
         <div className="meta">
           <span>{now.date.slice(5).replace('.',' 月 ')} 日　周{'日一二三四五六'[now.day]}</span>
-          <time aria-label="北京时间">{[now.hour,now.min,now.sec].map(timeDigit).join(':')}</time>
+          <div aria-label="北京时间"><ClockTime value={[now.hour,now.min,now.sec].map(timeDigit).join(':')}/></div>
         </div>
       </header>
       <section aria-labelledby="station-heading">
@@ -156,8 +155,8 @@ function App(){
             <div className={cycle||!next?'message':'digits'}>{cycle?'循环发车':next?time(next.time):departures.length?'今日已结束':'未列班次'}</div>
           </div>
           {(cycle||next)&&<div className="count">
-            <span>{cycle?(cycle.active?'正在循环':'循环时段'):remaining(next)?'距发车还有':'发车提醒'}</span>
-            <strong>{cycle?range(cycle):wait(remaining(next))}</strong>
+            <span>{cycle?(cycle.active?'正在循环':'循环时段'):remaining(next)?'距发车还有':'即将发车'}</span>
+            <strong className={cycle?'range':'minutes'}>{cycle?range(cycle):<>{remaining(next)} <small>min</small></>}</strong>
           </div>}
           <div className="route">{cycle?cycle.route:next?<Routes trips={next.trips}/>:departures.length?'请查看明日时刻表':'节假日未提供纪忠楼发车时间'}</div>
           {late&&<p className="col-span-full text-xs">南师附中下课时段，发车时间可能浮动。</p>}
@@ -165,7 +164,6 @@ function App(){
         <Following key={station+'-'+preference+'-'+now.date} {...{later,cycle,remaining}}/>
       </div>
       <Details {...{departures,next,minutes,station}} morning={morningCycle(mode,station)}/>
-      <footer>兰台研究生公寓接驳车　·　按表定时间计算</footer>
     </main>
   </>
 }
