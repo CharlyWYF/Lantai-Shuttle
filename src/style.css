@@ -98,3 +98,7 @@ footer{font-size:12px;text-align:center;margin-top:24px}
 .logo svg{width:34px;height:34px}
 .station[aria-pressed=false]{--glass-tint:#323235}
 footer{color:var(--secondary)}
+.station-wave{
+ position:fixed;z-index:1000;pointer-events:none;
+ background:radial-gradient(closest-side,transparent 58%,#87132226 73%,#e3332477 88%,#ff8266aa 94%,#ffe4d6bc 96%,transparent 100%);
+}

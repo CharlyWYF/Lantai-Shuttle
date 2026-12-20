@@ -7,6 +7,7 @@ import {GlassAccordion,GlassAccordionItem,GlassAccordionTrigger,GlassAccordionCo
 import {stationNames,minute,chinaNow,automaticMode,departuresFor,upcoming,morningCycle,upcomingCycle} from './schedule'
 import {useJourney} from './useJourney'
 import {Notes} from './Notes'
+import {stationSweep} from './stationSweep'
 import './style.css'
 
 const optics={
@@ -136,7 +137,7 @@ function App(){
         <div className="stations">
           {stations.map(({label,value})=>{
             const selected=String(station)===value
-            return <GlassButton key={value} aria-pressed={selected} onClick={()=>choose(value)}
+            return <GlassButton key={value} aria-pressed={selected} onClick={event=>choose(value,commit=>stationSweep(event.currentTarget,commit))}
               material={selected?'tinted':'clear'} tint={.65} className="station rounded-[22px]">
               {label}
             </GlassButton>

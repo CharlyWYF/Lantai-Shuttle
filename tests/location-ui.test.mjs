@@ -67,3 +67,15 @@ for(const options of [{secure:false},{geolocation:false}]) test('skip GPS '+JSON
   assert.equal(ui.requests,0)
   assert.equal(ui.text(),'纪忠楼发车')
 })
+
+test('pending station transition supersedes GPS and ignores stale callbacks',async t=>{
+  const ui=app(t)
+  let first,second
+  ui.state.choose('1',commit=>{first=commit})
+  await ui.success(2)
+  assert.equal(ui.state.nearby,false)
+  ui.state.choose('0',commit=>{second=commit})
+  act(()=>{second();first()})
+  assert.equal(ui.state.station,0)
+  assert.equal(localStorage.getItem('lantai-direction'),'0')
+})

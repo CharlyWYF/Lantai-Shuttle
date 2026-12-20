@@ -17,12 +17,18 @@ export function useJourney() {
   const [station,setStation] = useState(()=>Number(saved('lantai-direction',['0','1','2'])))
   const [preference,setPreference] = useState(()=>saved('lantai-mode',['auto','work','holiday']))
   const [nearby,setNearby] = useState(false)
-  const manual = useRef(false)
-  function choose(value) {
-    manual.current = true
-    setNearby(false)
-    setStation(Number(value))
-    remember('lantai-direction',value)
+  const manual = useRef(0)
+  function choose(value,transition) {
+    // Reserve the choice now so GPS and older animation callbacks cannot overwrite it.
+    const request=++manual.current
+    const commit=()=>{
+      if(request!==manual.current) return
+      setNearby(false)
+      setStation(Number(value))
+      remember('lantai-direction',value)
+    }
+    if(transition) transition(commit)
+    else commit()
   }
   function changeMode(value) {
     setPreference(value)
