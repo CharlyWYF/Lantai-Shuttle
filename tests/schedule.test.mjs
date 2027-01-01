@@ -61,3 +61,23 @@ test('automatic calendar still honors holiday, adjusted workday and Beijing midn
   assert.equal(automaticMode(6,'2026.10.10'),'work');
   assert.equal(chinaNow(new Date('2026-10-07T16:00:00Z')).date,'2026.10.08');
 });
+
+test('2027 Beijing calendar covers all holidays, makeup weekends and regular days',()=>{
+  const work=new Set([131,214,508,926,1009])
+  const holidays=new Set([101,102,103,205,206,207,208,209,210,211,212,213,
+    403,404,405,501,502,503,504,505,609,915,1001,1002,1003,1004,1005,1006,1007])
+  for(let i=0;i<365;i++){
+    const {day,date}=chinaNow(new Date(Date.UTC(2027,0,1+i)))
+    const key=Number(date.slice(5).replace('.',''))
+    const weekend=day===0||day===6
+    const expected=work.has(key)?'work':holidays.has(key)||weekend?'holiday':'work'
+    assert.equal(automaticMode(day,date),expected,date)
+  }
+})
+
+test('Beijing midnight switches years without leaking makeup dates into 2028',()=>{
+  for(const [instant,mode] of [['2026-12-31T15:59:59Z','work'],['2026-12-31T16:00:00Z','holiday'],['2028-05-07T00:00:00Z','holiday'],['2028-06-09T00:00:00Z','work']]){
+    const {day,date}=chinaNow(new Date(instant))
+    assert.equal(automaticMode(day,date),mode,date)
+  }
+})

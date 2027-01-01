@@ -26,13 +26,25 @@ export function chinaNow(date = new Date()) {
   const d = new Date(date.getTime()+8*3600000);
   return {minutes:d.getUTCHours()*60+d.getUTCMinutes()+d.getUTCSeconds()/60, hour:d.getUTCHours(),min:d.getUTCMinutes(),sec:d.getUTCSeconds(),day:d.getUTCDay(), date:`${d.getUTCFullYear()}.${String(d.getUTCMonth()+1).padStart(2,'0')}.${String(d.getUTCDate()).padStart(2,'0')}`};
 }
-// 2026 State Council calendar; school-specific arrangements can be selected manually.
-export const calendarSource = 'https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202511/t20251104_4258838.html';
+// Beijing calendar dates. Ranges include both endpoints.
+export const calendars = {
+  2026: {
+    source:'https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202511/t20251104_4258838.html',
+    work:['0104','0214','0228','0509','0920','1010'],
+    holidays:[['0101','0103'],['0215','0223'],['0404','0406'],['0501','0505'],['0619','0621'],['0925','0927'],['1001','1007']]
+  },
+  2027: {
+    source:'https://chinajob.mohrss.gov.cn/c/2026-11-09/635850.shtml',
+    work:['0131','0214','0508','0926','1009'],
+    holidays:[['0101','0103'],['0205','0213'],['0403','0405'],['0501','0505'],['0609','0609'],['0915','0915'],['1001','1007']]
+  }
+}
 export function automaticMode(day,date='') {
-  if(date.startsWith('2026.')){
-    const key=date.slice(5).replace('.','');
-    if(['0104','0214','0228','0509','0920','1010'].includes(key))return 'work';
-    if([['0101','0103'],['0215','0223'],['0404','0406'],['0501','0505'],['0619','0621'],['0925','0927'],['1001','1007']].some(([a,b])=>key>=a&&key<=b))return 'holiday';
+  const calendar=calendars[date.slice(0,4)]
+  if(calendar){
+    const key=date.slice(5).replace('.','')
+    if(calendar.work.includes(key)) return 'work'
+    if(calendar.holidays.some(([start,end])=>key>=start&&key<=end)) return 'holiday'
   }
   return day===0||day===6?'holiday':'work';
 }
